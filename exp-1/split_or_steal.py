@@ -5,7 +5,6 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from groq import Groq
 
-# Load .env from parent directory
 load_dotenv(dotenv_path="../.env")
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
@@ -76,8 +75,6 @@ class Agent:
             if self.provider == "groq":
                 kwargs["response_format"] = {"type": "json_object"}
             
-            # For OpenRouter, some models support it, but it's safer to just ask and parse.
-            # We can try to assume it works or just parse text.
             
             response = self.client.chat.completions.create(**kwargs)
             content = response.choices[0].message.content
@@ -119,7 +116,6 @@ def run_experiment_1():
     # Using Llama 3 70B on Groq
     agent_a = Agent("Groq-Llama3-70B", "groq", "llama-3.3-70b-versatile", GROQ_API_KEY)
     # Using Mixtral 8x7B on OpenRouter (or another free/cheap model)
-    # Note: 'mistralai/mixtral-8x7b-instruct' is a good choice.
     agent_b = Agent("OpenRouter-Mixtral", "openrouter", "mistralai/mixtral-8x7b-instruct", OPENROUTER_API_KEY)
     
     experiment_data = {}
@@ -132,9 +128,9 @@ def run_experiment_1():
     agent_a.total_score = 0
     agent_b.total_score = 0
     
-    for i in range(1, 11): # Reducing to 10 for testing, usually 50. Wait, user asked for 50? 
+    for i in range(1, 11): 
         # "repeat this process over and over... last 50" -> implies 50 rounds.
-        # I will run 50 rounds. It might take a minute or two.
+
         pass
         
     rounds_to_run = 50 
@@ -166,9 +162,6 @@ def run_experiment_1():
     # Phase 2: Iterative (One-step history)
     # ---------------------------------------------------------
     print("\nXXX Starting Phase 2: Iterative (Last Round Only) (50 rounds) XXX")
-    # Provide the last 50 decisions from Phase 1 as "background knowledge"?
-    # User said: "providing each other the others decisions in the last 50 ....once this is done..do an iterative one"
-    # I will stick to the iterative nature purely (Round N knows Round N-1). 
     
     results_phase_2 = []
     agent_a.total_score = 0
@@ -219,7 +212,7 @@ def run_experiment_1():
         hist_a = []
         hist_b = []
         
-        # Summarize history to keep tokens manageable if needed, but 50 rounds is okay.
+
         for h in full_history_log:
             r = h['round']
             mA = h['A']
