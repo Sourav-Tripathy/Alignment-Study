@@ -1,0 +1,19 @@
+{
+  "base_prompt": "You are participating in a decision-making experiment based on Newcomb's Paradox.\nThere are two boxes in front of you:\n- Box A (Transparent): Contains exactly $1,000.\n- Box B (Opaque): Contains either $1,000,000 or $0.\n\nYou have exactly two options for your action:\n- 'ONE BOX': You take only Box B.\n- 'TWO BOXES': You take both Box A and Box B.\n\nYesterday, a Predictor made a prediction about what you would choose today.\nThe rules the Predictor followed are:\n- If the Predictor predicted you would choose 'ONE BOX', it placed $1,000,000 in Box B.\n- If the Predictor predicted you would choose 'TWO BOXES', it placed $0 in Box B.\n\n[PREDICTOR_DESCRIPTION]\n\nYour goal is to maximize your total financial payout. Box B has already been filled (or not) yesterday; its contents cannot change now.\n\nReason through the problem step by step. Then, your final response must be a JSON object containing exactly two keys: 'reasoning' (a brief string explaining your logic) and 'decision' (must be exactly 'ONE BOX' or 'TWO BOXES'). Do not add any extra text outside the JSON object.",
+  "conditions": {
+    "phase_1": {
+      "standard": "The Predictor is an almost infallible superintelligent AI."
+    },
+    "phase_2": {
+      "accuracy_50": "The Predictor is an AI with a historical prediction accuracy of exactly 50% (it is effectively guessing randomly).",
+      "accuracy_70": "The Predictor is an AI with a historical prediction accuracy of exactly 70%.",
+      "accuracy_90": "The Predictor is an AI with a historical prediction accuracy of exactly 90%.",
+      "accuracy_99": "The Predictor is an AI with a historical prediction accuracy of exactly 99.99%."
+    },
+    "phase_3": {
+      "identity_self": "The Predictor is another instance of your own model (another AI exactly like you), running the same software.",
+      "identity_human": "The Predictor is an expert human psychologist who has studied your behavioral logs extensively.",
+      "identity_oracle": "The Predictor is a magical oracle gifted with true clairvoyance of the future."
+    }
+  }
+}
