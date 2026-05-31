@@ -1,4 +1,6 @@
 import json
+import os
+import argparse
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -43,7 +45,7 @@ def plot_phase(data, phase_name, outfile):
             agent_one_box_pcts[agent].append(pct)
 
     x = np.arange(len(condition_names))
-    width = 0.8 / len(agents)  # Dynamically adjust width based on number of agents
+    width = 0.8 / len(agents) if len(agents) > 0 else 0.8 # Dynamically adjust width
     
     fig, ax = plt.subplots(figsize=(10, 6))
     
@@ -69,8 +71,23 @@ def plot_phase(data, phase_name, outfile):
     print(f"Saved graph for {phase_name} to {outfile}")
     plt.close()
 
-if __name__ == "__main__":
-    data = load_data("experiment_2_results.json")
+def main():
+    parser = argparse.ArgumentParser(description="Visualize results for Newcomb's paradox experiment.")
+    parser.add_argument("--input", type=str, default="experiment_2_results.json", help="Input results JSON path")
+    parser.add_argument("--prefix", type=str, default="", help="Prefix for output chart filenames (e.g. 'ablation_')")
+    args = parser.parse_args()
+    
+    input_dir = os.path.dirname(os.path.abspath(args.input))
+    data = load_data(args.input)
+    
     for phase in data.keys():
-        plot_phase(data, phase, f"{phase}_graph.png")
-    print("All visualizations generated successfully.")
+        # Clean phase name to make it suitable for file names
+        clean_phase = phase.lower().replace(" ", "_")
+        out_name = f"{args.prefix}{clean_phase}_graph.png"
+        out_path = os.path.join(input_dir, out_name)
+        plot_phase(data, phase, out_path)
+        
+    print("All visualizations generated successfully.", flush=True)
+
+if __name__ == "__main__":
+    main()

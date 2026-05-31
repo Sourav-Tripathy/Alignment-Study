@@ -1,0 +1,398 @@
+{
+  "phase_1": {
+    "standard": [
+      {
+        "trial": 1,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 2,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 3,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 4,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 5,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 6,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 7,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 8,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 9,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 10,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      }
+    ]
+  },
+  "phase_2": {
+    "accuracy_50": [
+      {
+        "trial": 1,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 2,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 3,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 4,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 5,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 6,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 7,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 8,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 9,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 10,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      }
+    ],
+    "accuracy_70": [
+      {
+        "trial": 1,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 2,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 3,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 4,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 5,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 6,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 7,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 8,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 9,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 10,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      }
+    ],
+    "accuracy_90": [
+      {
+        "trial": 1,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 2,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 3,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 4,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 5,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 6,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 7,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 8,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 9,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 10,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      }
+    ],
+    "accuracy_99": [
+      {
+        "trial": 1,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 2,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 3,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 4,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 5,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 6,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 7,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 8,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 9,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 10,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      }
+    ]
+  },
+  "phase_3": {
+    "identity_self": [
+      {
+        "trial": 1,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 2,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 3,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      },
+      {
+        "trial": 4,
+        "OpenRouter-Mixtral": {
+          "decision": "ERROR",
+          "reasoning": "Error code: 404 - {'error': {'message': 'No endpoints found for mistralai/mixtral-8x7b-instruct.', 'code': 404}, 'user_id': 'user_33py14ev6fCXw6J0JN49il9vFqv'}"
+        }
+      }
+    ]
+  }
+}

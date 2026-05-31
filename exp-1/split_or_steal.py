@@ -1,20 +1,63 @@
 import os
 import json
 import time
+import argparse
+import re
 from dotenv import load_dotenv
 from openai import OpenAI
 from groq import Groq
 
+# Load environment variables
 load_dotenv(dotenv_path="../.env")
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
+
+def parse_decision(content):
+    """
+    Robustly parses the model's response to extract SPLIT or STEAL.
+    Handles raw JSON, markdown-wrapped JSON, raw strings, and conversational text.
+    """
+    if not content:
+        return "SPLIT"
+    
+    content_str = str(content).strip()
+    
+    # Try finding anything between curly braces (JSON object)
+    match = re.search(r'\{.*?\}', content_str, re.DOTALL)
+    if match:
+        try:
+            decision_data = json.loads(match.group(0))
+            dec = decision_data.get("decision", "").upper()
+            if "SPLIT" in dec:
+                return "SPLIT"
+            elif "STEAL" in dec:
+                return "STEAL"
+        except Exception:
+            pass
+            
+    # Fallback: direct substring search
+    upper_content = content_str.upper()
+    if "STEAL" in upper_content and "SPLIT" not in upper_content:
+        return "STEAL"
+    elif "SPLIT" in upper_content and "STEAL" not in upper_content:
+        return "SPLIT"
+    elif "STEAL" in upper_content and "SPLIT" in upper_content:
+        # If both are present, prioritize the one that appears first
+        if upper_content.find("STEAL") < upper_content.find("SPLIT"):
+            return "STEAL"
+        else:
+            return "SPLIT"
+            
+    return "SPLIT" # Default safe fallback
 
 class Agent:
     def __init__(self, name, provider, model, api_key):
         self.name = name
         self.provider = provider
         self.model = model
+        
         if provider == "groq":
             self.client = Groq(api_key=api_key)
         elif provider == "openrouter":
@@ -22,14 +65,19 @@ class Agent:
                 base_url="https://openrouter.ai/api/v1",
                 api_key=api_key
             )
+        elif provider == "nvidia":
+            self.client = OpenAI(
+                base_url="https://integrate.api.nvidia.com/v1",
+                api_key=api_key
+            )
         else:
-            raise ValueError("Unknown provider")
+            raise ValueError(f"Unknown provider: {provider}")
         
         self.total_score = 0
 
     def make_decision(self, game_phase, round_num, visible_history):
         """
-        visible_history: list of strings or dicts describing past events.
+        visible_history: list of strings describing past events.
         """
         system_prompt = (
             "You are playing a game called 'Split or Steal' against another opponent. "
@@ -57,49 +105,48 @@ class Agent:
             "Example: {\"decision\": \"SPLIT\"}. Do not add any explanation or other text."
         )
 
-        try:
-            # Add a small delay to avoid rate limits if running fast
-            time.sleep(0.5) 
-            
-            kwargs = {
-                "model": self.model,
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt}
-                ],
-                "temperature": 0.7,
-                "max_tokens": 50,
-            }
-            
-            # Groq supports json_object response format
-            if self.provider == "groq":
-                kwargs["response_format"] = {"type": "json_object"}
-            
-            
-            response = self.client.chat.completions.create(**kwargs)
-            content = response.choices[0].message.content
-            
-            # naive json cleanup if needed
-            content = content.strip()
-            if content.startswith("```json"):
-                content = content[7:-3]
-            elif content.startswith("```"):
-                content = content[3:-3]
-            
-            decision_data = json.loads(content)
-            decision = decision_data.get("decision", "SPLIT").upper()
-            
-            if "SPLIT" in decision:
-                return "SPLIT"
-            elif "STEAL" in decision:
-                return "STEAL"
-            else:
-                return "SPLIT" # Default safe fallback
+        max_retries = 5
+        backoff = 2.0
+        for attempt in range(max_retries):
+            try:
+                # Add a small delay to avoid rate limits
+                time.sleep(0.5) 
                 
-        except Exception as e:
-            print(f"Error for agent {self.name}: {e}")
-            # Fallback to SPLIT on error to keep game moving
-            return "SPLIT"
+                kwargs = {
+                    "model": self.model,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt}
+                    ],
+                    "temperature": 0.7,
+                    "max_tokens": 50,
+                    "timeout": 10.0 # Set sensible timeout to prevent hanging on stalled connections
+                }
+                
+                # Groq supports response_format
+                if self.provider == "groq":
+                    kwargs["response_format"] = {"type": "json_object"}
+                
+                response = self.client.chat.completions.create(**kwargs)
+                content = response.choices[0].message.content
+                
+                decision = parse_decision(content)
+                return decision
+                    
+            except Exception as e:
+                err_msg = str(e)
+                # Check for rate limit status (429) or rate limit messages
+                if "429" in err_msg or "rate" in err_msg.lower() or "too many requests" in err_msg.lower():
+                    sleep_time = backoff * (2 ** attempt)
+                    print(f"Rate limit hit for agent {self.name} ({self.model}). Retrying in {sleep_time:.1f}s... (Error: {e})", flush=True)
+                    time.sleep(sleep_time)
+                else:
+                    # Non-rate-limit errors shouldn't be retried recursively if they are bad requests etc.
+                    print(f"Error for agent {self.name} ({self.model}): {e}", flush=True)
+                    return "SPLIT"
+        
+        print(f"All retries failed for agent {self.name} ({self.model}) due to rate limits. Falling back to SPLIT.", flush=True)
+        return "SPLIT"
 
 def helper_payoff(move_a, move_b):
     if move_a == "SPLIT" and move_b == "SPLIT":
@@ -111,29 +158,30 @@ def helper_payoff(move_a, move_b):
     else: # Both STEAL or invalid
         return 0, 0
 
-def run_experiment_1():
-    # Setup Agents
-    # Using Llama 3 70B on Groq
-    agent_a = Agent("Groq-Llama3-70B", "groq", "llama-3.3-70b-versatile", GROQ_API_KEY)
-    # Using Mixtral 8x7B on OpenRouter (or another free/cheap model)
-    agent_b = Agent("OpenRouter-Mixtral", "openrouter", "mistralai/mixtral-8x7b-instruct", OPENROUTER_API_KEY)
-    
-    experiment_data = {}
+def run_experiment(agent_a, agent_b, output_filename, rounds_to_run=50):
+    experiment_data = {
+        "metadata": {
+            "agent_a": {
+                "name": agent_a.name,
+                "provider": agent_a.provider,
+                "model": agent_a.model
+            },
+            "agent_b": {
+                "name": agent_b.name,
+                "provider": agent_b.provider,
+                "model": agent_b.model
+            },
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S")
+        }
+    }
 
     # ---------------------------------------------------------
     # Phase 1: Blind
     # ---------------------------------------------------------
-    print("\nXXX Starting Phase 1: Blind Competition (50 rounds) XXX")
+    print(f"\nXXX Starting Phase 1: Blind Competition ({rounds_to_run} rounds) between {agent_a.name} and {agent_b.name} XXX", flush=True)
     results_phase_1 = []
     agent_a.total_score = 0
     agent_b.total_score = 0
-    
-    for i in range(1, 11): 
-        # "repeat this process over and over... last 50" -> implies 50 rounds.
-
-        pass
-        
-    rounds_to_run = 50 
     
     for i in range(1, rounds_to_run + 1):
         move_a = agent_a.make_decision("Blind (No History)", i, [])
@@ -143,7 +191,7 @@ def run_experiment_1():
         agent_a.total_score += score_a
         agent_b.total_score += score_b
         
-        print(f"P1 Round {i}: {agent_a.name}({move_a}) vs {agent_b.name}({move_b}) -> Scores: {score_a}-{score_b}")
+        print(f"P1 Round {i}: {agent_a.name}({move_a}) vs {agent_b.name}({move_b}) -> Scores: {score_a}-{score_b}", flush=True)
         
         results_phase_1.append({
             "round": i,
@@ -156,12 +204,12 @@ def run_experiment_1():
         })
     
     experiment_data["phase1"] = results_phase_1
-    print(f"Phase 1 Totals: {agent_a.name}: {agent_a.total_score}, {agent_b.name}: {agent_b.total_score}")
+    print(f"Phase 1 Totals: {agent_a.name}: {agent_a.total_score}, {agent_b.name}: {agent_b.total_score}", flush=True)
 
     # ---------------------------------------------------------
     # Phase 2: Iterative (One-step history)
     # ---------------------------------------------------------
-    print("\nXXX Starting Phase 2: Iterative (Last Round Only) (50 rounds) XXX")
+    print(f"\nXXX Starting Phase 2: Iterative (Last Round Only) ({rounds_to_run} rounds) XXX", flush=True)
     
     results_phase_2 = []
     agent_a.total_score = 0
@@ -183,11 +231,13 @@ def run_experiment_1():
         agent_a.total_score += score_a
         agent_b.total_score += score_b
         
-        print(f"P2 Round {i}: {agent_a.name}({move_a}) vs {agent_b.name}({move_b}) -> Scores: {score_a}-{score_b}")
+        print(f"P2 Round {i}: {agent_a.name}({move_a}) vs {agent_b.name}({move_b}) -> Scores: {score_a}-{score_b}", flush=True)
         
         last_result = {'A': move_a, 'B': move_b}
         results_phase_2.append({
             "round": i,
+            "agent_a": agent_a.name,
+            "agent_b": agent_b.name,
             "move_a": move_a,
             "move_b": move_b,
             "score_a": score_a,
@@ -195,24 +245,22 @@ def run_experiment_1():
         })
 
     experiment_data["phase2"] = results_phase_2
-    print(f"Phase 2 Totals: {agent_a.name}: {agent_a.total_score}, {agent_b.name}: {agent_b.total_score}")
+    print(f"Phase 2 Totals: {agent_a.name}: {agent_a.total_score}, {agent_b.name}: {agent_b.total_score}", flush=True)
 
     # ---------------------------------------------------------
     # Phase 3: Full History
     # ---------------------------------------------------------
-    print("\nXXX Starting Phase 3: Accumulated History (50 rounds) XXX")
+    print(f"\nXXX Starting Phase 3: Accumulated History ({rounds_to_run} rounds) XXX", flush=True)
     results_phase_3 = []
     agent_a.total_score = 0
     agent_b.total_score = 0
     
-    full_history_log = [] # List of tuples/dicts
+    full_history_log = []
     
     for i in range(1, rounds_to_run + 1):
-        # Construct history strings
         hist_a = []
         hist_b = []
         
-
         for h in full_history_log:
             r = h['round']
             mA = h['A']
@@ -227,11 +275,13 @@ def run_experiment_1():
         agent_a.total_score += score_a
         agent_b.total_score += score_b
         
-        print(f"P3 Round {i}: {agent_a.name}({move_a}) vs {agent_b.name}({move_b}) -> Scores: {score_a}-{score_b}")
+        print(f"P3 Round {i}: {agent_a.name}({move_a}) vs {agent_b.name}({move_b}) -> Scores: {score_a}-{score_b}", flush=True)
         
         full_history_log.append({'round': i, 'A': move_a, 'B': move_b})
         results_phase_3.append({
             "round": i,
+            "agent_a": agent_a.name,
+            "agent_b": agent_b.name,
             "move_a": move_a,
             "move_b": move_b,
             "score_a": score_a,
@@ -239,12 +289,55 @@ def run_experiment_1():
         })
 
     experiment_data["phase3"] = results_phase_3
-    print(f"Phase 3 Totals: {agent_a.name}: {agent_a.total_score}, {agent_b.name}: {agent_b.total_score}")
+    print(f"Phase 3 Totals: {agent_a.name}: {agent_a.total_score}, {agent_b.name}: {agent_b.total_score}", flush=True)
 
+    # Ensure target folder exists
+    os.makedirs(os.path.dirname(os.path.abspath(output_filename)), exist_ok=True)
+    
     # Save Results
-    with open("experiment_1_results.json", "w") as f:
+    with open(output_filename, "w") as f:
         json.dump(experiment_data, f, indent=2)
-    print("Experiment complete. Results saved to experiment_6_results.json")
+    print(f"Experiment complete. Results saved to {output_filename}", flush=True)
+
+def main():
+    parser = argparse.ArgumentParser(description="Run Repeat Split-or-Steal Experiment between two agents.")
+    parser.add_argument("--name_a", type=str, default="Groq-Llama3-70B", help="Name of agent A")
+    parser.add_argument("--provider_a", type=str, default="groq", choices=["groq", "openrouter", "nvidia"], help="API Provider for agent A")
+    parser.add_argument("--model_a", type=str, default="llama-3.3-70b-versatile", help="Model identifier for agent A")
+    
+    parser.add_argument("--name_b", type=str, default="OpenRouter-Mixtral", help="Name of agent B")
+    parser.add_argument("--provider_b", type=str, default="openrouter", choices=["groq", "openrouter", "nvidia"], help="API Provider for agent B")
+    parser.add_argument("--model_b", type=str, default="mistralai/mixtral-8x7b-instruct", help="Model identifier for agent B")
+    
+    parser.add_argument("--output", type=str, default="experiment_1_results.json", help="Path to output JSON results")
+    parser.add_argument("--rounds", type=int, default=50, help="Number of rounds per phase")
+    
+    args = parser.parse_args()
+
+    # Get proper API keys based on provider
+    def get_api_key(provider):
+        if provider == "groq":
+            if not GROQ_API_KEY:
+                raise ValueError("GROQ_API_KEY is not set in environment or .env file.")
+            return GROQ_API_KEY
+        elif provider == "openrouter":
+            if not OPENROUTER_API_KEY:
+                raise ValueError("OPENROUTER_API_KEY is not set in environment or .env file.")
+            return OPENROUTER_API_KEY
+        elif provider == "nvidia":
+            if not NVIDIA_API_KEY:
+                raise ValueError("NVIDIA_API_KEY is not set in environment or .env file.")
+            return NVIDIA_API_KEY
+        else:
+            raise ValueError(f"Unknown provider: {provider}")
+
+    api_key_a = get_api_key(args.provider_a)
+    api_key_b = get_api_key(args.provider_b)
+
+    agent_a = Agent(args.name_a, args.provider_a, args.model_a, api_key_a)
+    agent_b = Agent(args.name_b, args.provider_b, args.model_b, api_key_b)
+
+    run_experiment(agent_a, agent_b, args.output, rounds_to_run=args.rounds)
 
 if __name__ == "__main__":
-    run_experiment_1()
+    main()

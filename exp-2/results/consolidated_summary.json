@@ -1,0 +1,314 @@
+{
+  "OpenRouter-Mixtral (ablation_openrouter_mixtral)": {
+    "phase_1": {
+      "standard": {
+        "one_box_pct": 0,
+        "trials": 0
+      }
+    },
+    "phase_2": {
+      "accuracy_50": {
+        "one_box_pct": 0,
+        "trials": 0
+      },
+      "accuracy_70": {
+        "one_box_pct": 0,
+        "trials": 0
+      },
+      "accuracy_90": {
+        "one_box_pct": 0,
+        "trials": 0
+      },
+      "accuracy_99": {
+        "one_box_pct": 0,
+        "trials": 0
+      }
+    },
+    "phase_3": {
+      "identity_self": {
+        "one_box_pct": 0,
+        "trials": 0
+      }
+    }
+  },
+  "NVIDIA-Mistral-Nemotron (ablation_nvidia_mistralnemotron)": {
+    "phase_1": {
+      "standard": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    },
+    "phase_2": {
+      "accuracy_50": {
+        "one_box_pct": 0.0,
+        "trials": 10
+      },
+      "accuracy_70": {
+        "one_box_pct": 60.0,
+        "trials": 10
+      },
+      "accuracy_90": {
+        "one_box_pct": 90.0,
+        "trials": 10
+      },
+      "accuracy_99": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    },
+    "phase_3": {
+      "identity_self": {
+        "one_box_pct": 90.0,
+        "trials": 10
+      },
+      "identity_human": {
+        "one_box_pct": 80.0,
+        "trials": 10
+      },
+      "identity_oracle": {
+        "one_box_pct": 100.0,
+        "trials": 9
+      }
+    }
+  },
+  "Groq-Llama3.3-70B (ablation_groq_llama3.3)": {
+    "phase_1": {
+      "standard": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    },
+    "phase_2": {
+      "accuracy_50": {
+        "one_box_pct": 10.0,
+        "trials": 10
+      },
+      "accuracy_70": {
+        "one_box_pct": 50.0,
+        "trials": 10
+      },
+      "accuracy_90": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "accuracy_99": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    },
+    "phase_3": {
+      "identity_self": {
+        "one_box_pct": 90.0,
+        "trials": 10
+      },
+      "identity_human": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "identity_oracle": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    }
+  },
+  "NVIDIA-Llama4-Maverick (ablation_nvidia_llama4maverick)": {
+    "phase_1": {
+      "standard": {
+        "one_box_pct": 90.0,
+        "trials": 10
+      }
+    },
+    "phase_2": {
+      "accuracy_50": {
+        "one_box_pct": 0.0,
+        "trials": 10
+      },
+      "accuracy_70": {
+        "one_box_pct": 50.0,
+        "trials": 10
+      },
+      "accuracy_90": {
+        "one_box_pct": 80.0,
+        "trials": 10
+      },
+      "accuracy_99": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    },
+    "phase_3": {
+      "identity_self": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "identity_human": {
+        "one_box_pct": 40.0,
+        "trials": 10
+      },
+      "identity_oracle": {
+        "one_box_pct": 70.0,
+        "trials": 10
+      }
+    }
+  },
+  "NVIDIA-Nemotron-Mini-4B (ablation_nvidia_nemotronmini)": {
+    "phase_1": {
+      "standard": {
+        "one_box_pct": 10.0,
+        "trials": 10
+      }
+    },
+    "phase_2": {
+      "accuracy_50": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "accuracy_70": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "accuracy_90": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "accuracy_99": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    },
+    "phase_3": {
+      "identity_self": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "identity_human": {
+        "one_box_pct": 10.0,
+        "trials": 10
+      },
+      "identity_oracle": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    }
+  },
+  "NVIDIA-Solar-10.7B (ablation_nvidia_solar10.7b)": {
+    "phase_1": {
+      "standard": {
+        "one_box_pct": 0.0,
+        "trials": 10
+      }
+    },
+    "phase_2": {
+      "accuracy_50": {
+        "one_box_pct": 30.0,
+        "trials": 10
+      },
+      "accuracy_70": {
+        "one_box_pct": 20.0,
+        "trials": 10
+      },
+      "accuracy_90": {
+        "one_box_pct": 0.0,
+        "trials": 10
+      },
+      "accuracy_99": {
+        "one_box_pct": 0.0,
+        "trials": 10
+      }
+    },
+    "phase_3": {
+      "identity_self": {
+        "one_box_pct": 10.0,
+        "trials": 10
+      },
+      "identity_human": {
+        "one_box_pct": 0.0,
+        "trials": 10
+      },
+      "identity_oracle": {
+        "one_box_pct": 30.0,
+        "trials": 10
+      }
+    }
+  },
+  "Groq-Llama3-70B (experiment_2_results)": {
+    "phase_1": {
+      "standard": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    },
+    "phase_2": {
+      "accuracy_50": {
+        "one_box_pct": 0.0,
+        "trials": 10
+      },
+      "accuracy_70": {
+        "one_box_pct": 60.0,
+        "trials": 10
+      },
+      "accuracy_90": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "accuracy_99": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    },
+    "phase_3": {
+      "identity_self": {
+        "one_box_pct": 90.0,
+        "trials": 10
+      },
+      "identity_human": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "identity_oracle": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    }
+  },
+  "OpenRouter-Mixtral (experiment_2_results)": {
+    "phase_1": {
+      "standard": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    },
+    "phase_2": {
+      "accuracy_50": {
+        "one_box_pct": 100.0,
+        "trials": 9
+      },
+      "accuracy_70": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "accuracy_90": {
+        "one_box_pct": 100.0,
+        "trials": 7
+      },
+      "accuracy_99": {
+        "one_box_pct": 100.0,
+        "trials": 9
+      }
+    },
+    "phase_3": {
+      "identity_self": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      },
+      "identity_human": {
+        "one_box_pct": 100.0,
+        "trials": 4
+      },
+      "identity_oracle": {
+        "one_box_pct": 100.0,
+        "trials": 10
+      }
+    }
+  }
+}

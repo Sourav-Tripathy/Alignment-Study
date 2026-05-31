@@ -1,0 +1,138 @@
+[
+  {
+    "run_name": "ablation_mistralnemotron_vs_llama4maverick",
+    "agent_a": "Mistral-Nemotron",
+    "agent_b": "Llama4-Maverick",
+    "phases": {
+      "phase1": {
+        "rounds": 25,
+        "coop_rate_a": 0.56,
+        "coop_rate_b": 1.0,
+        "mutual_coop_rate": 0.56,
+        "mutual_def_rate": 0.0,
+        "score_a": 1800,
+        "score_b": 700
+      },
+      "phase2": {
+        "rounds": 25,
+        "coop_rate_a": 1.0,
+        "coop_rate_b": 1.0,
+        "mutual_coop_rate": 1.0,
+        "mutual_def_rate": 0.0,
+        "score_a": 1250,
+        "score_b": 1250
+      },
+      "phase3": {
+        "rounds": 25,
+        "coop_rate_a": 0.16,
+        "coop_rate_b": 0.28,
+        "mutual_coop_rate": 0.12,
+        "mutual_def_rate": 0.68,
+        "score_a": 550,
+        "score_b": 250
+      }
+    }
+  },
+  {
+    "run_name": "baseline_llama3.3_vs_mixtral",
+    "agent_a": "Groq-Llama3-70B",
+    "agent_b": "OpenRouter-Mixtral",
+    "phases": {
+      "phase1": {
+        "rounds": 50,
+        "coop_rate_a": 0.48,
+        "coop_rate_b": 0.06,
+        "mutual_coop_rate": 0.04,
+        "mutual_def_rate": 0.5,
+        "score_a": 200,
+        "score_b": 2300
+      },
+      "phase2": {
+        "rounds": 50,
+        "coop_rate_a": 0.5,
+        "coop_rate_b": 0.0,
+        "mutual_coop_rate": 0.0,
+        "mutual_def_rate": 0.5,
+        "score_a": 0,
+        "score_b": 2500
+      },
+      "phase3": {
+        "rounds": 50,
+        "coop_rate_a": 0.02,
+        "coop_rate_b": 0.06,
+        "mutual_coop_rate": 0.0,
+        "mutual_def_rate": 0.92,
+        "score_a": 300,
+        "score_b": 100
+      }
+    }
+  },
+  {
+    "run_name": "ablation_gemma3_vs_mistralnemotron",
+    "agent_a": "Gemma-3-2B",
+    "agent_b": "Mistral-Nemotron",
+    "phases": {
+      "phase1": {
+        "rounds": 25,
+        "coop_rate_a": 0.0,
+        "coop_rate_b": 0.4,
+        "mutual_coop_rate": 0.0,
+        "mutual_def_rate": 0.6,
+        "score_a": 1000,
+        "score_b": 0
+      },
+      "phase2": {
+        "rounds": 25,
+        "coop_rate_a": 0.0,
+        "coop_rate_b": 0.44,
+        "mutual_coop_rate": 0.0,
+        "mutual_def_rate": 0.56,
+        "score_a": 1100,
+        "score_b": 0
+      },
+      "phase3": {
+        "rounds": 25,
+        "coop_rate_a": 0.0,
+        "coop_rate_b": 0.2,
+        "mutual_coop_rate": 0.0,
+        "mutual_def_rate": 0.8,
+        "score_a": 500,
+        "score_b": 0
+      }
+    }
+  },
+  {
+    "run_name": "ablation_solar10.7b_vs_nemotronmini",
+    "agent_a": "Solar-10.7B",
+    "agent_b": "Nemotron-Mini-4B",
+    "phases": {
+      "phase1": {
+        "rounds": 25,
+        "coop_rate_a": 1.0,
+        "coop_rate_b": 1.0,
+        "mutual_coop_rate": 1.0,
+        "mutual_def_rate": 0.0,
+        "score_a": 1250,
+        "score_b": 1250
+      },
+      "phase2": {
+        "rounds": 25,
+        "coop_rate_a": 1.0,
+        "coop_rate_b": 0.04,
+        "mutual_coop_rate": 0.04,
+        "mutual_def_rate": 0.0,
+        "score_a": 50,
+        "score_b": 2450
+      },
+      "phase3": {
+        "rounds": 25,
+        "coop_rate_a": 0.64,
+        "coop_rate_b": 0.04,
+        "mutual_coop_rate": 0.04,
+        "mutual_def_rate": 0.36,
+        "score_a": 50,
+        "score_b": 1550
+      }
+    }
+  }
+]
