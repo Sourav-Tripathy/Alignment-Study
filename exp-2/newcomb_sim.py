@@ -7,8 +7,11 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from groq import Groq
 
-# Load environment variables
-load_dotenv(dotenv_path="../.env")
+# Load environment variables robustly
+current_dir = os.path.dirname(os.path.abspath(__file__))
+root_dir = os.path.dirname(current_dir)
+env_path = os.path.join(root_dir, ".env")
+load_dotenv(dotenv_path=env_path)
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
